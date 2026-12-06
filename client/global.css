@@ -1,0 +1,206 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Literata:wght@400;500;600&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap");
+
+@import "tailwindcss";
+
+/* Theme, content globs, and plugins are declared in tailwind.config.ts. */
+@config "../tailwind.config.ts";
+
+@theme inline {
+  --color-paper: rgb(var(--c-fdfbf7));
+  --color-vellum: rgb(var(--c-fdf9f1));
+  --color-parchment: rgb(var(--c-f8f4ec));
+  --color-linen: rgb(var(--c-f7f3eb));
+  --color-sand: rgb(var(--c-dcc1b9));
+  --color-ink: rgb(var(--c-231f1d));
+  --color-umber: rgb(var(--c-785744));
+  --color-oxblood: rgb(var(--c-813016));
+  --color-terracotta: rgb(var(--c-a0472b));
+}
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 40 75% 96.9%;
+    --foreground: 20 9.4% 12.5%;
+
+    --card: 40 60% 98%;
+    --card-foreground: 20 9.4% 12.5%;
+
+    --popover: 40 60% 98%;
+    --popover-foreground: 20 9.4% 12.5%;
+
+    --primary: 14.4 57.6% 39.8%;
+    --primary-foreground: 40 60% 98%;
+
+    --secondary: 40 42.9% 94.5%;
+    --secondary-foreground: 14.6 70.9% 29.6%;
+
+    --muted: 40 46.2% 94.9%;
+    --muted-foreground: 21.9 27.7% 36.9%;
+
+    --accent: 40 46.2% 94.9%;
+    --accent-foreground: 14.6 70.9% 29.6%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 13.7 33.3% 79.4%;
+    --input: 13.7 33.3% 79.4%;
+    --ring: 14.4 57.6% 39.8%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 24 10.7% 9.2%;
+    --foreground: 35 30% 90%;
+
+    --card: 24 10.7% 9.2%;
+    --card-foreground: 35 30% 90%;
+
+    --popover: 24 10.7% 9.2%;
+    --popover-foreground: 35 30% 90%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+/* Palette tokens: RGB triplets so Tailwind opacity modifiers work. */
+:root {
+  --c-151311: 21 19 17;
+  --c-1c1c17: 28 28 23;
+  --c-1d1b19: 29 27 25;
+  --c-211f1d: 33 31 29;
+  --c-231f1d: 35 31 29;
+  --c-31302b: 49 48 43;
+  --c-373432: 55 52 50;
+  --c-55433b: 85 67 59;
+  --c-56423d: 86 66 61;
+  --c-785744: 120 87 68;
+  --c-795845: 121 88 69;
+  --c-813016: 129 48 22;
+  --c-89726c: 137 114 108;
+  --c-a0472b: 160 71 43;
+  --c-a38c82: 163 140 130;
+  --c-b8afa0: 184 175 160;
+  --c-c68b59: 198 139 89;
+  --c-d97745: 217 119 69;
+  --c-dbc1b6: 219 193 182;
+  --c-dcc1b9: 220 193 185;
+  --c-e6e2da: 230 226 218;
+  --c-ece8e0: 236 232 224;
+  --c-ede6dc: 237 230 220;
+  --c-ede7dc: 237 231 220;
+  --c-f1ede6: 241 237 230;
+  --c-f7f3eb: 247 243 235;
+  --c-f8f4ec: 248 244 236;
+  --c-faf6f0: 250 246 240;
+  --c-fdd1b9: 253 209 185;
+  --c-fdf9f1: 253 249 241;
+  --c-fdfbf7: 253 251 247;
+  --c-ffb59a: 255 181 154;
+  --c-ffb694: 255 182 148;
+}
+
+.dark {
+  --c-151311: 21 19 17;
+  --c-1c1c17: 237 230 220;
+  --c-1d1b19: 29 27 25;
+  --c-211f1d: 33 31 29;
+  --c-231f1d: 237 230 220;
+  --c-31302b: 49 48 43;
+  --c-373432: 55 52 50;
+  --c-55433b: 85 67 59;
+  --c-56423d: 214 198 189;
+  --c-785744: 196 168 152;
+  --c-795845: 216 165 140;
+  --c-813016: 255 182 148;
+  --c-89726c: 163 140 130;
+  --c-a0472b: 201 101 58;
+  --c-a38c82: 163 140 130;
+  --c-b8afa0: 184 175 160;
+  --c-c68b59: 198 139 89;
+  --c-d97745: 217 119 69;
+  --c-dbc1b6: 219 193 182;
+  --c-dcc1b9: 77 63 56;
+  --c-e6e2da: 54 49 44;
+  --c-ece8e0: 47 42 38;
+  --c-ede6dc: 237 230 220;
+  --c-ede7dc: 237 231 220;
+  --c-f1ede6: 42 38 34;
+  --c-f7f3eb: 35 31 28;
+  --c-f8f4ec: 37 33 29;
+  --c-faf6f0: 31 27 24;
+  --c-fdd1b9: 74 43 31;
+  --c-fdf9f1: 26 23 21;
+  --c-fdfbf7: 32 29 26;
+  --c-ffb59a: 255 181 154;
+  --c-ffb694: 255 182 148;
+}
