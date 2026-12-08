@@ -151,7 +151,6 @@ export default function SiteLayout() {
   }, [pathname]);
   useLayoutEffect(() => {
     document.documentElement.classList.toggle("dark", nightEnabled);
-    document.title = site.title;
   }, [nightEnabled]);
   useEffect(() => {
     saveNightMode(nightEnabled);
