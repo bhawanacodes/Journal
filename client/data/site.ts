@@ -1,8 +1,8 @@
 ﻿// Sample content. Replace with the author's own words before launch.
 export const site = {
-  title: "A Quiet Season",
+  title: "Fuck Happiness",
   subtitle:
-    "A gentle companion for grief and the days of raising a child alone",
+    "Just work on being less miserable.",
   author: "Author Name",
   footer: "© 2026 A Quiet Season · Sample edition",
   openingNote: {

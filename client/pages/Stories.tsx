@@ -1,4 +1,5 @@
 import { useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { PenLine } from "lucide-react";
 import { stories } from "@/data/stories";
 import StoryCard from "@/components/stories/StoryCard";
@@ -8,36 +9,32 @@ export default function Stories() {
   const [isComposerOpen, setIsComposerOpen] = useState(false);
 
   return (
-    <section className="flex flex-1 justify-center px-4 py-10 sm:px-6 lg:px-12 lg:py-16">
-      <div className="w-full max-w-7xl">
-        <header className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-          <h1 className="mb-3 font-display text-[28px] font-normal leading-[38px] tracking-tight text-[rgb(var(--c-1c1c17))] md:text-[40px] md:leading-[52px]">
-            Stories from quiet days
-          </h1>
-          <p className="mx-auto max-w-xl font-body text-[17px] leading-[30px] text-[rgb(var(--c-785744))]">
-            Sample stories about grief, care, and raising children through
-            difficult days.
-          </p>
-        </header>
-        <div className="mx-auto mb-14 max-w-4xl text-center">
-          <button
-            type="button"
-            onClick={() => setIsComposerOpen(true)}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-[4px] bg-[rgb(var(--c-a0472b))] px-6 py-3 font-ui text-[13px] font-medium text-white transition-colors hover:bg-[rgb(var(--c-813016))]"
-          >
-            <PenLine aria-hidden="true" className="h-[18px] w-[18px]" />
-            <span>Share your story</span>
-          </button>
+    <section className="flex flex-1 justify-center px-5 pb-12 pt-8 sm:px-8 sm:pt-12">
+      <Dialog.Root open={isComposerOpen} onOpenChange={setIsComposerOpen}>
+        <div className="w-full max-w-5xl">
+          <header className="mb-6 flex flex-col items-start gap-4 md:mb-8 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h1 className="font-display text-[clamp(2rem,5vw,3rem)] leading-[1.15] text-balance text-ink">
+                Stories from quiet days
+              </h1>
+              <p className="mt-3 max-w-[50ch] font-body text-base leading-relaxed text-umber">
+                Sample stories about grief, care, and raising children through
+                difficult days.
+              </p>
+            </div>
+            <Dialog.Trigger className="book-button book-button-primary shrink-0">
+              <PenLine aria-hidden="true" className="size-4" />
+              Share your story
+            </Dialog.Trigger>
+          </header>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+            {stories.map((story) => (
+              <StoryCard key={story.id} story={story} />
+            ))}
+          </div>
         </div>
-        <div className="mx-auto mb-20 grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
-          {stories.map((story) => (
-            <StoryCard key={story.id} story={story} />
-          ))}
-        </div>
-      </div>
-      {isComposerOpen && (
-        <StoryComposer onClose={() => setIsComposerOpen(false)} />
-      )}
+        {isComposerOpen && <StoryComposer />}
+      </Dialog.Root>
     </section>
   );
 }

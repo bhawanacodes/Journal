@@ -1,42 +1,33 @@
 import { useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 
 const MAX_STORY_LENGTH = 1000;
 
-export default function StoryComposer({ onClose }: { onClose: () => void }) {
+export default function StoryComposer() {
   const [draft, setDraft] = useState("");
   const [preview, setPreview] = useState("");
   const trimmedDraft = draft.trim();
 
-  function previewStory() {
-    setPreview(trimmedDraft);
-  }
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[rgb(var(--c-31302b)/0.4)] p-4 backdrop-blur-sm">
-      <div className="relative w-full max-w-2xl rounded-[8px] border border-[rgb(var(--c-dcc1b9)/0.5)] bg-linen p-6 shadow-xl sm:p-8">
-        <button
-          type="button"
-          aria-label="Close modal"
-          onClick={onClose}
-          className="absolute right-5 top-5 p-1 text-[rgb(var(--c-785744))] transition-colors hover:text-[rgb(var(--c-813016))]"
+    <Dialog.Portal>
+      <Dialog.Overlay className="fixed inset-0 z-[70] bg-black/45" />
+      <Dialog.Content className="fixed top-1/2 left-1/2 z-[71] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-sand bg-linen p-5 text-ink shadow-xl sm:p-7">
+        <Dialog.Close
+          aria-label="Close story preview"
+          className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-md text-umber hover:bg-parchment hover:text-oxblood"
         >
-          <X aria-hidden="true" className="h-5 w-5" />
-        </button>
-        <div className="mb-6">
-          <span className="font-ui text-[11px] font-semibold uppercase leading-4 tracking-[0.08em] text-[rgb(var(--c-813016))]">
-            Sample preview
-          </span>
-          <h2 className="mt-1 font-display text-[22px] font-medium leading-8 tracking-[0.01em] text-[rgb(var(--c-1c1c17))]">
-            Share a few words
-          </h2>
-          <p className="mt-1 font-body text-[15px] leading-6 text-[rgb(var(--c-785744))]">
-            Your story will appear here as a preview. It is not sent or saved.
-          </p>
-        </div>
+          <X aria-hidden="true" className="size-5" />
+        </Dialog.Close>
+        <Dialog.Title className="pr-10 font-display text-2xl leading-snug">
+          Share a few words
+        </Dialog.Title>
+        <Dialog.Description className="mt-2 font-body text-base leading-relaxed text-umber">
+          Your story will appear here as a preview. It is not sent or saved.
+        </Dialog.Description>
         <label
           htmlFor="story-text"
-          className="mb-2 block font-ui text-[11px] font-semibold uppercase leading-4 tracking-[0.05em] text-[rgb(var(--c-785744))]"
+          className="mt-5 mb-2 block font-ui text-sm font-semibold"
         >
           Your words
         </label>
@@ -45,41 +36,34 @@ export default function StoryComposer({ onClose }: { onClose: () => void }) {
           rows={4}
           maxLength={MAX_STORY_LENGTH}
           value={draft}
-          onChange={(event) =>
-            setDraft(event.target.value.slice(0, MAX_STORY_LENGTH))
-          }
+          onChange={(event) => setDraft(event.target.value)}
           placeholder="What would you like someone else to know?"
-          className="w-full resize-none rounded-[4px] border border-[rgb(var(--c-dcc1b9)/0.6)] bg-vellum p-4 font-body text-[17px] leading-[30px] text-[rgb(var(--c-1c1c17))] placeholder:text-[rgb(var(--c-89726c))] focus:border-[rgb(var(--c-a0472b))] focus:outline-none"
+          className="block w-full resize-y rounded-md border border-sand bg-paper p-3 font-body text-base leading-relaxed placeholder:text-umber"
         />
-        <p className="mt-1 text-right font-ui text-[11px] text-[rgb(var(--c-785744))]">
+        <p className="mt-2 text-right font-ui text-xs text-umber">
           {draft.length}/{MAX_STORY_LENGTH} characters
         </p>
-        {preview && (
-          <p
-            className="mt-4 rounded border border-[rgb(var(--c-dcc1b9)/0.4)] bg-vellum p-4 font-body text-[17px] leading-[30px] text-[rgb(var(--c-1c1c17))]"
-            aria-live="polite"
-          >
-            {preview}
-          </p>
-        )}
-        <div className="mt-6 flex flex-col items-center justify-end gap-3 border-t border-[rgb(var(--c-dcc1b9)/0.3)] pt-4 sm:flex-row">
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-full rounded-[4px] border border-[rgb(var(--c-dcc1b9))] px-5 py-2.5 font-ui text-[13px] text-[rgb(var(--c-785744))] sm:w-auto"
-          >
+        <div aria-live="polite">
+          {preview && (
+            <p className="mt-3 rounded-md border border-sand bg-paper p-3 font-body text-base leading-relaxed whitespace-pre-wrap">
+              {preview}
+            </p>
+          )}
+        </div>
+        <div className="mt-4 flex flex-wrap justify-end gap-2 border-t border-sand pt-4">
+          <Dialog.Close className="book-button book-button-secondary">
             Close
-          </button>
+          </Dialog.Close>
           <button
             type="button"
-            onClick={previewStory}
+            onClick={() => setPreview(trimmedDraft)}
             disabled={!trimmedDraft}
-            className="w-full rounded-[4px] bg-[rgb(var(--c-a0472b))] px-6 py-2.5 font-ui text-[13px] text-white disabled:opacity-50 sm:w-auto"
+            className="book-button book-button-primary disabled:opacity-50"
           >
             Preview story
           </button>
         </div>
-      </div>
-    </div>
+      </Dialog.Content>
+    </Dialog.Portal>
   );
 }

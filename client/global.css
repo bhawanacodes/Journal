@@ -16,6 +16,7 @@
   --color-umber: rgb(var(--c-785744));
   --color-oxblood: rgb(var(--c-813016));
   --color-terracotta: rgb(var(--c-a0472b));
+  --color-sage: rgb(var(--c-sage));
 }
 
 @layer base {
@@ -134,6 +135,16 @@
 
 /* Palette tokens: RGB triplets so Tailwind opacity modifiers work. */
 :root {
+  --measure: 720px;
+  --measure-wide: 960px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --c-sage: 122 139 92;
   --c-151311: 21 19 17;
   --c-1c1c17: 28 28 23;
   --c-1d1b19: 29 27 25;
@@ -170,6 +181,7 @@
 }
 
 .dark {
+  --c-sage: 177 193 144;
   --c-151311: 21 19 17;
   --c-1c1c17: 237 230 220;
   --c-1d1b19: 29 27 25;
@@ -203,4 +215,272 @@
   --c-fdfbf7: 32 29 26;
   --c-ffb59a: 255 181 154;
   --c-ffb694: 255 182 148;
+}
+
+@layer base {
+  :where(a, button, summary, textarea):focus-visible {
+    outline: 2px solid var(--color-oxblood);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .book-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) * 2 / 3);
+    font-family: Manrope, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .book-button-primary {
+    background: var(--color-terracotta);
+    color: white;
+  }
+
+  .book-button-primary:hover:not(:disabled) {
+    background: var(--color-oxblood);
+  }
+
+  .dark .book-button-primary {
+    background: var(--color-oxblood);
+    color: var(--color-vellum);
+  }
+
+  .dark .book-button-primary:hover:not(:disabled) {
+    background: var(--color-terracotta);
+  }
+
+  .book-button-secondary {
+    border-color: var(--color-sand);
+    color: var(--color-ink);
+  }
+
+  .book-button-secondary:hover {
+    border-color: var(--color-oxblood);
+    background: var(--color-linen);
+  }
+
+  .book-text-link {
+    color: var(--color-oxblood);
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+  }
+
+  .book-text-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .home-content {
+    max-width: 1200px;
+  }
+
+  .home-page {
+    padding-block: var(--space-32) var(--space-48);
+  }
+
+  .home-hero {
+    display: grid;
+    align-items: center;
+    gap: var(--space-32);
+  }
+
+  .home-title {
+    font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .home-image {
+    box-shadow: 0 8px 24px rgb(46 31 22 / 0.1);
+  }
+
+  .dark .home-image {
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+  }
+
+  .home-nav-link {
+    position: relative;
+  }
+
+  .home-nav-link[aria-current="page"]::after {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-terracotta);
+    content: "";
+  }
+
+  @media (min-width: 900px) {
+    .home-page {
+      padding-block: var(--space-64);
+    }
+
+    .home-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: var(--space-64);
+    }
+  }
+
+  .reading-progress {
+    position: fixed;
+    z-index: 60;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--color-terracotta);
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .book-page {
+    width: 100%;
+    max-width: 850px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: clamp(2rem, 5vw, 4rem) 20px clamp(3rem, 6vw, 5rem);
+  }
+
+  .book-page-wide {
+    max-width: 1200px;
+  }
+
+  .book-heading {
+    color: var(--color-ink);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .book-kicker {
+    color: var(--color-oxblood);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .book-prose {
+    max-width: 65ch;
+    color: var(--color-ink);
+    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+    line-height: 1.75;
+  }
+
+  .book-section-link[aria-current="page"] {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.48em;
+  }
+
+  .book-artwork img {
+    object-fit: contain;
+  }
+
+  .book-field {
+    display: grid;
+    gap: 0.375rem;
+    font-family: Manrope, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .book-input {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--color-sand);
+    border-radius: 0.375rem;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: 0.625rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .book-dialog {
+    position: fixed;
+    z-index: 71;
+    inset: 50% auto auto 50%;
+    width: min(28rem, calc(100% - 2.5rem));
+    max-height: calc(100dvh - 2.5rem);
+    overflow-y: auto;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--color-sand);
+    border-radius: 0.625rem;
+    background: var(--color-linen);
+    color: var(--color-ink);
+    padding: var(--space-24);
+  }
+
+  @media (min-width: 768px) {
+    .book-page {
+      padding-inline: var(--space-32);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .book-spread-grid {
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      align-items: start;
+      gap: clamp(3rem, 6vw, 5.25rem);
+    }
+  }
+
+  .journal-paper {
+    --journal-line-height: 2rem;
+    background-color: var(--color-paper);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--journal-line-height) - 1px),
+      var(--color-sand) calc(var(--journal-line-height) - 1px)
+        var(--journal-line-height)
+    );
+    background-origin: content-box;
+    background-attachment: local;
+    caret-color: var(--color-ink);
+    line-height: var(--journal-line-height);
+  }
+
+  .footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 24px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+  }
+
+  .footer-links a:hover,
+  .footer-links a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book-button {
+      transition: none;
+    }
+  }
 }

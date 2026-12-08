@@ -3,21 +3,16 @@ import ReactionButton from "@/components/stories/ReactionButton";
 
 export default function StoryCard({ story }: { story: Story }) {
   return (
-    <article className="flex min-h-[300px] flex-col justify-between rounded-[8px] border border-[rgb(var(--c-dcc1b9)/0.4)] bg-linen p-8">
-      <div>
-        <div className="mb-5 flex items-center justify-between">
-          <span className="font-ui text-[11px] font-semibold text-[rgb(var(--c-1c1c17))]">
-            {story.reader}
-          </span>
-          <time className="font-ui text-[11px] font-semibold text-[rgb(var(--c-785744))]">
-            {story.date}
-          </time>
-        </div>
-        <blockquote className="mb-6 font-body text-[17px] leading-[30px] text-[rgb(var(--c-1c1c17))]">
-          {story.text}
-        </blockquote>
-      </div>
-      <div className="flex flex-wrap items-center gap-3 border-t border-[rgb(var(--c-dcc1b9)/0.3)] pt-4">
+    <article className="flex min-w-0 flex-col rounded-lg border border-sand bg-paper p-4 sm:p-5">
+      <blockquote className="font-body text-[17px] leading-[1.7] text-ink sm:text-lg">
+        {story.text}
+      </blockquote>
+      <p className="mt-3 mb-3 flex flex-wrap items-baseline gap-x-2 font-ui text-xs leading-relaxed text-umber">
+        <span className="font-semibold">{story.reader}</span>
+        <span aria-hidden="true">·</span>
+        <time>{story.date}</time>
+      </p>
+      <div className="mt-auto flex flex-wrap gap-2 border-t border-sand pt-3">
         <ReactionButton
           emoji="💛"
           label="I feel this too"

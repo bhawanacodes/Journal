@@ -1,36 +1,64 @@
-import { ChevronDown } from "lucide-react";
-import { prompts } from "@/data/prompts";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
+import type { JournalPrompt } from "@/data/prompts";
 
-export default function PromptList() {
+export default function PromptList({
+  prompts,
+  activeChapterId,
+}: {
+  prompts: JournalPrompt[];
+  activeChapterId: string;
+}) {
   return (
-    <div className="space-y-4">
-      {prompts.map((prompt) => (
-        <section
-          key={prompt.chapter}
-          className="overflow-hidden rounded-[8px] border border-[rgb(var(--c-dcc1b9)/0.5)] bg-[rgb(var(--c-f7f3eb))]"
-        >
-          <details className="group cursor-pointer">
-            <summary className="flex list-none items-center justify-between p-6 sm:p-7">
-              <div className="space-y-1 pr-4">
-                <span className="font-ui text-[11px] font-semibold uppercase text-[rgb(var(--c-785744))]">
-                  {prompt.chapter} · {prompt.count}
+    <section aria-labelledby="prompt-list-heading" className="mt-8">
+      <h2
+        id="prompt-list-heading"
+        className="mb-3 font-display text-2xl text-ink"
+      >
+        Reflection prompts
+      </h2>
+      <div className="space-y-2">
+        {prompts.map((prompt) => (
+          <details
+            key={prompt.id}
+            className="group rounded-lg border border-sand bg-paper"
+          >
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 hover:bg-linen focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden">
+              <span className="min-w-0">
+                <span className="block font-ui text-xs text-umber">
+                  {prompt.chapter}
+                  {prompt.sampleCount !== undefined &&
+                    ` · ${prompt.sampleCount} reflections (sample count)`}
                 </span>
-                <h3 className="font-display text-[22px] font-medium leading-8 text-[rgb(var(--c-1c1c17))]">
+                <span className="mt-0.5 block font-display text-base leading-snug text-ink sm:text-lg">
                   {prompt.title}
-                </h3>
-              </div>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgb(var(--c-dcc1b9)/0.6)] bg-[rgb(var(--c-fdf9f1))] text-[rgb(var(--c-785744))] group-open:rotate-180">
-                <ChevronDown aria-hidden="true" className="h-[18px] w-[18px]" />
+                </span>
               </span>
+              <ChevronDown
+                aria-hidden="true"
+                className="size-5 shrink-0 text-umber group-open:rotate-180"
+              />
             </summary>
-            <div className="border-t border-[rgb(var(--c-dcc1b9)/0.3)] px-6 pb-6 pt-5 sm:px-7">
-              <p className="font-body text-[17px] leading-[30px] text-[rgb(var(--c-56423d))]">
+            <div className="border-t border-sand px-4 pt-3 pb-2">
+              <p className="pb-2 font-body text-base leading-relaxed text-ink">
                 {prompt.guidance}
               </p>
+              {prompt.id !== activeChapterId && (
+                <Link
+                  to={{
+                    search: `?chapter=${prompt.id}`,
+                    hash: "#journal-entry",
+                  }}
+                  className="book-text-link inline-flex min-h-11 items-center gap-1.5 font-ui text-sm"
+                >
+                  Write to this prompt
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                </Link>
+              )}
             </div>
           </details>
-        </section>
-      ))}
-    </div>
+        ))}
+      </div>
+    </section>
   );
 }

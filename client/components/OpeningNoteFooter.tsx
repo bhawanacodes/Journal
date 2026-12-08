@@ -28,7 +28,7 @@ export default function OpeningNoteFooter() {
         </p>
         <Link
           to="/read/chapter-3"
-          className="mt-7 inline-flex h-[46px] items-center gap-3 rounded-[4px] bg-terracotta px-6 font-ui text-[13px] text-vellum transition-colors hover:bg-oxblood"
+          className="book-button book-button-primary mt-7"
         >
           Read the sample chapter
           <ArrowRight aria-hidden="true" className="h-3 w-3" />

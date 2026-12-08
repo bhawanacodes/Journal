@@ -1,47 +1,84 @@
-﻿import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { site } from "@/data/site";
+import { stories } from "@/data/stories";
+
+const featuredStory = stories[0];
 
 export default function Index() {
   return (
-    <section className="flex flex-1 items-start justify-center px-4 pb-12 pt-12 md:pb-[127.75px] md:pt-[134px]">
-      <article className="flex w-full max-w-[768px] flex-col items-center border border-[rgb(var(--c-dcc1b9)/0.4)] bg-paper px-6 py-[96px] sm:px-[80px]">
-        <div className="w-full max-w-[448px] pb-10">
-          <div className="relative aspect-[448/343.5] bg-[rgb(var(--c-faf6f0))] p-[3.3482%]">
-            <div className="relative h-full w-full overflow-hidden rounded-[2px] bg-parchment">
-              <img
-                src="/images/cover-illustration.jpg"
-                alt="A quiet room by a sunlit window"
-                className="h-full w-full object-fill"
-              />
-              <div className="pointer-events-none absolute inset-0 rounded-[2px] border border-[rgb(var(--c-dcc1b9)/0.2)]" />
+    <div className="home-page flex flex-1 justify-center px-5 sm:px-8">
+      <div className="home-content w-full">
+        <section className="home-hero" aria-labelledby="home-title">
+          <div className="min-w-0">
+            <h1 id="home-title" className="home-title font-display text-ink">
+              {site.title}
+            </h1>
+            <p className="mt-3 font-display text-xl leading-snug italic text-ink sm:text-2xl">
+              {site.subtitle}
+            </p>
+            <p className="mt-5 max-w-[42ch] font-body text-base leading-relaxed text-umber sm:text-lg">
+              Read a page, write a little, or simply take a quiet moment. There
+              is no right pace and nothing to finish.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-8">
+              <Link to="/book" className="book-button book-button-primary">
+                Start reading
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+              <Link to="/journal" className="book-button book-button-secondary">
+                Open your journal
+              </Link>
             </div>
-            <div className="pointer-events-none absolute inset-0 rounded-[2px] border border-[rgb(var(--c-dcc1b9)/0.3)]" />
           </div>
-        </div>
-        <h1 className="w-full pb-4 text-center font-display text-[44px] font-normal leading-[52px] tracking-[-0.02em] text-ink sm:text-[56px] sm:leading-[68px]">
-          {site.title}
-        </h1>
-        <p className="w-full pb-3 text-center font-display text-[20px] italic leading-9 tracking-[0.01em] text-umber sm:text-[22px]">
-          {site.subtitle}
-        </p>
-        <p className="pb-10 text-center font-body text-[17px] leading-[30px] tracking-[0.09px] text-[rgb(var(--c-231f1d)/0.8)]">
-          by <span className="font-semibold text-ink">{site.author}</span>
-        </p>
-        <div className="flex flex-col items-center">
+
+          <figure className="min-w-0">
+            <img
+              src="/images/cover-illustration-clean.png"
+              alt="A woman sitting quietly beside a sunlit window"
+              width="346"
+              height="226"
+              className="home-image h-auto w-full rounded-lg"
+            />
+            <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 font-body text-sm leading-6 text-umber">
+              <span>{site.openingNote.imageCaption}</span>
+              <Link
+                to="/her-story"
+                className="book-text-link inline-flex min-h-11 items-center"
+              >
+                Read the opening note
+              </Link>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section
+          aria-labelledby="story-preview-title"
+          className="mt-8 grid items-center gap-x-10 gap-y-2 border-t border-sand pt-6 sm:mt-10 sm:grid-cols-[minmax(0,1fr)_auto] sm:pt-8"
+        >
+          <div>
+            <h2
+              id="story-preview-title"
+              className="font-display text-2xl text-ink"
+            >
+              Stories from quiet days
+            </h2>
+            <blockquote className="mt-3 max-w-[66ch] font-body text-base leading-relaxed text-ink sm:text-lg">
+              {featuredStory.text}
+            </blockquote>
+            <p className="mt-2 font-ui text-sm text-umber">
+              {featuredStory.reader}
+            </p>
+          </div>
           <Link
-            to="/read/chapter-3"
-            className="inline-flex h-[42px] items-center rounded-[12px] bg-terracotta px-8 font-ui text-[13px] font-medium leading-[18px] tracking-[0.78px] text-white transition-colors hover:bg-oxblood focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+            to="/stories"
+            className="book-text-link inline-flex min-h-11 items-center gap-2 justify-self-start font-ui text-sm font-semibold"
           >
-            Begin
+            Browse stories
+            <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
-          <Link
-            to="/her-story"
-            className="mt-4 font-body text-[17px] leading-[30px] tracking-[0.09px] text-umber underline underline-offset-4 transition-colors hover:text-oxblood"
-          >
-            Read the opening note
-          </Link>
-        </div>
-      </article>
-    </section>
+        </section>
+      </div>
+    </div>
   );
 }

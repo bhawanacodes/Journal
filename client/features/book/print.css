@@ -1,0 +1,95 @@
+.book-print-lines > div {
+  height: 1.125rem;
+  border-bottom: 1px solid var(--color-sand);
+}
+
+@media print {
+  @page paperback {
+    margin: 18mm 20mm;
+  }
+
+  html:has(.book-print-document) {
+    page: paperback;
+  }
+
+  html:has(.book-print-document),
+  body:has(.book-print-document),
+  .site-frame:has(.book-print-document) {
+    background: white !important;
+    color: #161616 !important;
+  }
+
+  body:has(.book-print-document) .print-screen-only {
+    display: none !important;
+  }
+
+  .site-frame:has(.book-print-document),
+  .site-frame:has(.book-print-document) main,
+  .book-print-page {
+    display: block;
+    min-height: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .book-print-document {
+    --color-ink: #161616;
+    --color-umber: #333;
+    --color-oxblood: #333;
+    --color-sand: #aaa;
+    --c-231f1d: 22 22 22;
+    --c-785744: 51 51 51;
+    --c-813016: 51 51 51;
+    --c-dcc1b9: 170 170 170;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: white;
+    color: #161616;
+  }
+
+  .book-print-title,
+  .book-print-heading,
+  .book-print-note h4 {
+    break-after: avoid;
+  }
+
+  .book-print-part {
+    margin: 0;
+    padding-top: 5mm;
+    border: 0;
+  }
+
+  .book-print-part + .book-print-part {
+    break-before: page;
+  }
+
+  .book-print-document .book-prose {
+    max-width: none;
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+
+  .book-print-document p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .book-print-document figure,
+  .book-print-lines {
+    break-inside: avoid;
+  }
+
+  .book-print-document figure img {
+    max-height: 82mm;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .book-print-lines > div {
+    height: 6mm;
+    border-color: #aaa;
+  }
+}

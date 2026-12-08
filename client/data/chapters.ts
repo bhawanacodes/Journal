@@ -1,4 +1,23 @@
 ﻿// Sample content. Replace with the author's own words before launch.
+export const bookArtwork = {
+  window: {
+    label: "Woman beside a window",
+    src: "/images/cover-illustration-clean.png",
+    alt: "A woman sitting quietly beside a sunlit window",
+    width: 346,
+    height: 226,
+  },
+  table: {
+    label: "Opening note illustration",
+    src: "/images/cover-illustration.jpg",
+    alt: "A quiet table beside a window",
+    width: 512,
+    height: 286,
+  },
+} as const;
+
+export type ArtworkId = keyof typeof bookArtwork;
+
 export type Chapter = {
   id: string;
   label: string;
@@ -6,6 +25,7 @@ export type Chapter = {
   prompt: string;
   paragraphs: string[];
   caption: string;
+  artwork: ArtworkId | null;
 };
 
 export const chapters: Chapter[] = [
@@ -21,6 +41,7 @@ export const chapters: Chapter[] = [
       "Tonight, let one thing be enough. A glass of water, a familiar song, or a few minutes of stillness can be a place to begin again.",
     ],
     caption: "A quiet corner at home.",
+    artwork: null,
   },
   {
     id: "chapter-2",
@@ -29,6 +50,7 @@ export const chapters: Chapter[] = [
     prompt: "What would you like to set down for a moment?",
     paragraphs: [],
     caption: "A table ready for a new day.",
+    artwork: null,
   },
   {
     id: "chapter-3",
@@ -42,6 +64,7 @@ export const chapters: Chapter[] = [
       "Before the day ends, notice one thing you did with care. It may be small. It still counts.",
     ],
     caption: "A quiet kitchen after a long day.",
+    artwork: "window",
   },
   {
     id: "chapter-4",
@@ -50,5 +73,6 @@ export const chapters: Chapter[] = [
     prompt: "What would you like to remember with care?",
     paragraphs: [],
     caption: "A little light at the end of the day.",
+    artwork: null,
   },
 ];

@@ -7,6 +7,7 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 // https://vitejs.dev/config/
 export default defineConfig(() => ({
+  cacheDir: path.resolve(projectRoot, ".vite-cache"),
   server: {
     host: "::",
     port: 8080,

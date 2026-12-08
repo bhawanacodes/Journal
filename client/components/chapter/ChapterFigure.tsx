@@ -1,26 +1,23 @@
-import type { Chapter } from "@/data/chapters";
+import { bookArtwork, type Chapter } from "@/data/chapters";
 
-export default function ChapterFigure({
-  chapter,
-  night,
-}: {
-  chapter: Chapter;
-  night: boolean;
-}) {
+export default function ChapterFigure({ chapter }: { chapter: Chapter }) {
+  if (!chapter.artwork) return null;
+  const artwork = bookArtwork[chapter.artwork];
+
   return (
-    <figure
-      className={`my-10 overflow-hidden border ${night ? "rounded border-[rgb(var(--c-373432))] bg-[rgb(var(--c-1d1b19))]" : "mt-[48px] border-[rgb(var(--c-dcc1b9)/0.6)] bg-linen p-3 max-md:border-[rgb(var(--c-55433b)/0.5)] max-md:bg-[rgb(var(--c-211f1d))]"}`}
-    >
+    <figure className="book-artwork min-w-0">
       <img
-        src="/images/cover-illustration.jpg"
-        alt="A quiet kitchen after a long day"
-        className="aspect-[4/3] w-full object-cover"
+        src={artwork.src}
+        alt={artwork.alt}
+        width={artwork.width}
+        height={artwork.height}
+        className="block h-auto w-full rounded-sm"
       />
-      <figcaption
-        className={`p-4 text-center font-body text-[13px] italic leading-5 ${night ? "text-[rgb(var(--c-dbc1b6))]" : "text-[rgb(var(--c-89726c))] max-md:text-[rgb(var(--c-b8afa0))]"}`}
-      >
-        {chapter.caption}
-      </figcaption>
+      {chapter.caption && (
+        <figcaption className="mt-3 border-t border-sand pt-2 font-body text-sm leading-relaxed italic text-umber">
+          {chapter.caption}
+        </figcaption>
+      )}
     </figure>
   );
 }
